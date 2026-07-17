@@ -1,0 +1,293 @@
+<!-- src/app/modules/atenciones/components/atencion-form/atencion-form.component.html -->
+<div class="neu-card p-6 md:p-8 font-sans">
+  <h2 class="text-2xl font-black text-psico-dark mb-8 tracking-wide drop-shadow-sm uppercase">Ficha de Atención en Salud Mental</h2>
+
+  <!-- ✅ FORM PRINCIPAL -->
+  <form [formGroup]="atencionForm" (ngSubmit)="onSubmit()">
+
+    <!-- ============================================================ -->
+    <!-- SECCIÓN 0: CABECERA -->
+    <!-- ============================================================ -->
+    <div class="border-b border-white/60 pb-6 mb-6">
+      <h3 class="text-xs font-bold text-psico-dark bg-indigo-100/60 inline-block px-3 py-1.5 rounded-lg uppercase tracking-widest mb-4 shadow-sm border border-white/50">Datos de Atención</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Fecha de Atención</label>
+          <input type="date" formControlName="FechaAtencion" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">DNI</label>
+          <input type="text" formControlName="DNI" class="neu-input w-full px-4 py-2.5 text-psico-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-psico-light text-sm" placeholder="12345678">
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECCIÓN I: INFORMANTE -->
+    <!-- ============================================================ -->
+    <div class="border-b border-white/60 pb-6 mb-6">
+      <h3 class="text-xs font-bold text-psico-dark bg-indigo-100/60 inline-block px-3 py-1.5 rounded-lg uppercase tracking-widest mb-4 shadow-sm border border-white/50">I. Datos del Informante</h3>
+
+      <div class="mb-4">
+        <label class="inline-flex items-center cursor-pointer group">
+          <input type="checkbox" formControlName="TieneInformante" class="w-5 h-5 rounded border-white text-psico-light focus:ring-psico-light neu-input cursor-pointer">
+          <span class="ml-3 text-sm font-bold text-gray-600 group-hover:text-psico-dark transition-colors">¿Tiene informante?</span>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <div class="md:col-span-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Nombre completo del Informante</label>
+          <input type="text" formControlName="InformanteNombre" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Parentesco</label>
+          <input type="text" formControlName="InformanteParentesco" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Ocupación</label>
+          <input type="text" formControlName="InformanteOcupacion" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Estado Civil</label>
+          <select formControlName="InformanteEstadoCivil" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm appearance-none cursor-pointer">
+            <option value="">Seleccione</option>
+            <option *ngFor="let opt of estadoCivilOptions" [value]="opt">{{ opt }}</option>
+          </select>
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Edad</label>
+          <input type="number" formControlName="InformanteEdad" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm text-center">
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Celular</label>
+          <input type="text" formControlName="InformanteCelular" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECCIÓN II: EVALUADO -->
+    <!-- ============================================================ -->
+    <div class="border-b border-white/60 pb-6 mb-6">
+      <h3 class="text-xs font-bold text-psico-dark bg-emerald-100/60 inline-block px-3 py-1.5 rounded-lg uppercase tracking-widest mb-4 shadow-sm border border-white/50">II. Datos del Evaluado/a</h3>
+
+      <div class="mb-4">
+        <label class="inline-flex items-center cursor-pointer group">
+          <input type="checkbox" formControlName="PrimeraAtencionPsicologia" class="w-5 h-5 rounded border-white text-psico-light focus:ring-psico-light neu-input cursor-pointer">
+          <span class="ml-3 text-sm font-bold text-gray-600 group-hover:text-psico-dark transition-colors">¿Primera atención en psicología?</span>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <div class="md:col-span-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Nombres <span class="text-red-500">*</span></label>
+          <input type="text" formControlName="Nombres"
+                 class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm"
+                 [class.ring-2]="atencionForm.get('Nombres')?.invalid && atencionForm.get('Nombres')?.touched"
+                 [class.ring-red-400]="atencionForm.get('Nombres')?.invalid && atencionForm.get('Nombres')?.touched">
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Apellidos <span class="text-red-500">*</span></label>
+          <input type="text" formControlName="Apellidos"
+                 class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm"
+                 [class.ring-2]="atencionForm.get('Apellidos')?.invalid && atencionForm.get('Apellidos')?.touched"
+                 [class.ring-red-400]="atencionForm.get('Apellidos')?.invalid && atencionForm.get('Apellidos')?.touched">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Género <span class="text-red-500">*</span></label>
+          <select formControlName="Genero" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm appearance-none cursor-pointer">
+            <option value="">Seleccione</option>
+            <option *ngFor="let opt of generoOptions" [value]="opt">{{ opt }}</option>
+          </select>
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Edad (Años)</label>
+          <input type="number" formControlName="EdadAnos" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm text-center">
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Meses</label>
+          <input type="number" formControlName="EdadMeses" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm text-center">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">N° de Celular</label>
+          <input type="text" formControlName="Celular" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Nacimiento</label>
+          <input type="date" formControlName="FechaNacimiento" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm cursor-pointer">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Estado Civil</label>
+          <select formControlName="EstadoCivil" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm appearance-none cursor-pointer">
+            <option value="">Seleccione</option>
+            <option *ngFor="let opt of estadoCivilOptions" [value]="opt">{{ opt }}</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Lugar de Nac.</label>
+          <input type="text" formControlName="LugarNacimiento" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Instrucción</label>
+          <select formControlName="GradoInstruccion" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm appearance-none cursor-pointer">
+            <option value="">Seleccione</option>
+            <option *ngFor="let opt of gradoInstruccionOptions" [value]="opt">{{ opt }}</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Grado/Ciclo</label>
+          <input type="text" formControlName="GradoSemestreCiclo" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Carrera / Ocupación</label>
+          <input type="text" formControlName="Carrera" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECCIÓN III: FAMILIARES Y ENTORNO -->
+    <!-- ============================================================ -->
+    <div class="border-b border-white/60 pb-6 mb-6">
+      <h3 class="text-xs font-bold text-psico-dark bg-purple-100/60 inline-block px-3 py-1.5 rounded-lg uppercase tracking-widest mb-4 shadow-sm border border-white/50">III. Familiares y Entorno</h3>
+
+      <div class="mb-6">
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 ml-1">Familiares Directos</p>
+
+        <div *ngIf="familiares.length > 0" class="overflow-x-auto rounded-xl neu-pressed p-3">
+          <table class="min-w-full text-sm border-separate border-spacing-y-2">
+            <thead>
+            <tr class="text-gray-500 text-xs uppercase tracking-wider">
+              <th class="px-2 py-1 text-left font-bold">Parentesco</th>
+              <th class="px-2 py-1 text-left font-bold">Nombres</th>
+              <th class="px-2 py-1 text-center font-bold">Edad</th>
+              <th class="px-2 py-1 text-left font-bold">Ocupación</th>
+              <th class="px-2 py-1 text-center font-bold">Viven Juntos</th>
+              <th class="px-2 py-1 text-center font-bold">Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let familiar of familiares; let i = index; trackBy: trackByIndex">
+              <td class="px-1">
+                <select class="neu-input w-full px-3 py-2 text-psico-dark text-xs focus:outline-none cursor-pointer" [value]="familiar.Parentesco || ''" (change)="updateFamiliarSelect(i, 'Parentesco', $event)">
+                  <option value="">Seleccione</option>
+                  <option *ngFor="let opt of parentescoOptions" [value]="opt">{{ opt }}</option>
+                </select>
+              </td>
+              <td class="px-1">
+                <input type="text" class="neu-input w-full px-3 py-2 text-psico-dark text-xs focus:outline-none" placeholder="Nombre" [value]="familiar.Nombres || ''" (input)="updateFamiliarString(i, 'Nombres', $event)">
+              </td>
+              <td class="px-1 w-20">
+                <input type="number" class="neu-input w-full px-3 py-2 text-psico-dark text-xs focus:outline-none text-center" placeholder="Edad" [value]="familiar.Edad || ''" (input)="updateFamiliarEdad(i, $event)">
+              </td>
+              <td class="px-1">
+                <input type="text" class="neu-input w-full px-3 py-2 text-psico-dark text-xs focus:outline-none" placeholder="Ocupación" [value]="familiar.Ocupacion || ''" (input)="updateFamiliarString(i, 'Ocupacion', $event)">
+              </td>
+              <td class="px-1 text-center">
+                <input type="checkbox" class="w-4 h-4 rounded border-white text-psico-light neu-input cursor-pointer" [checked]="familiar.VivenJuntos || false" (change)="updateFamiliarCheckbox(i, 'VivenJuntos', $event)">
+              </td>
+              <td class="px-1 text-center">
+                <button type="button" (click)="removeFamiliar(i)" class="text-red-500 hover:text-red-700 font-bold text-xs bg-red-100/50 px-3 py-1.5 rounded-lg transition-colors border border-red-200/50">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button type="button" (click)="addFamiliar()" class="mt-4 neu-button px-4 py-2 text-xs font-bold text-psico-dark hover:text-psico-light transition-all flex items-center">
+          <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+          Agregar familiar
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5 mt-6">
+        <div class="md:col-span-2 flex flex-col justify-center gap-3">
+          <label class="inline-flex items-center cursor-pointer group">
+            <input type="checkbox" formControlName="TieneMasHermanosHijos" class="w-5 h-5 rounded border-white text-psico-light neu-input cursor-pointer">
+            <span class="ml-3 text-xs font-bold text-gray-600 group-hover:text-psico-dark">¿Más hermanos/hijos?</span>
+          </label>
+          <label class="inline-flex items-center cursor-pointer group">
+            <input type="checkbox" formControlName="TieneMediosHermanosPadrastros" class="w-5 h-5 rounded border-white text-psico-light neu-input cursor-pointer">
+            <span class="ml-3 text-xs font-bold text-gray-600 group-hover:text-psico-dark">¿Medios hermanos/padrastros?</span>
+          </label>
+        </div>
+
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">N° Integrantes</label>
+          <input type="number" formControlName="IntegrantesFamilia" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm text-center">
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Religión</label>
+          <input type="text" formControlName="Religion" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Peso (kg)</label>
+          <input type="number" step="0.1" formControlName="PesoKg" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm text-center">
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Talla (m)</label>
+          <input type="number" step="0.01" formControlName="TallaMetros" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm text-center">
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECCIÓN IV: ASIGNACIÓN Y ATENCIÓN -->
+    <!-- ============================================================ -->
+    <div class="mb-6">
+      <h3 class="text-xs font-bold text-psico-dark bg-amber-100/60 inline-block px-3 py-1.5 rounded-lg uppercase tracking-widest mb-4 shadow-sm border border-white/50">IV. Asignación y Atención</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <div class="md:col-span-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Doctor ID</label>
+          <input type="text" formControlName="DoctorId" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Otras Especialidades</label>
+          <input type="text" formControlName="OtrasEspecialidadesRequeridas" class="neu-input w-full px-4 py-2.5 text-psico-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-psico-light text-sm" placeholder="Ej. Psiquiatría">
+        </div>
+
+        <div class="md:col-span-3 flex items-center">
+          <label class="inline-flex items-center cursor-pointer group mt-4">
+            <input type="checkbox" formControlName="ConsultaAsuntosLegales" class="w-5 h-5 rounded border-white text-psico-light neu-input cursor-pointer">
+            <span class="ml-3 text-sm font-bold text-gray-600 group-hover:text-psico-dark transition-colors">Consulta en relación a asuntos legales</span>
+          </label>
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1">Recepcionado por ID</label>
+          <input type="text" formControlName="RecepcionadoPorId" class="neu-input w-full px-4 py-2.5 text-psico-dark focus:outline-none focus:ring-2 focus:ring-psico-light text-sm">
+        </div>
+
+        <div class="md:col-span-6 mt-2">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 ml-1">Motivo de Consulta <span class="text-red-500">*</span></label>
+          <textarea formControlName="MotivoConsulta" rows="3"
+                    class="neu-input w-full px-4 py-3 text-psico-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-psico-light text-sm resize-y"
+                    [class.ring-2]="atencionForm.get('MotivoConsulta')?.invalid && atencionForm.get('MotivoConsulta')?.touched"
+                    [class.ring-red-400]="atencionForm.get('MotivoConsulta')?.invalid && atencionForm.get('MotivoConsulta')?.touched"
+                    placeholder="Relatar el motivo por el cual ha venido..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BOTONES DE ACCIÓN -->
+    <!-- ============================================================ -->
+    <div class="flex justify-end gap-4 pt-6 border-t border-white/60">
+      <button type="button" (click)="onCancel()" class="neu-button px-6 py-2.5 text-sm font-bold text-gray-600 hover:text-red-500 transition-all flex items-center">
+        Cancelar
+      </button>
+      <button type="submit" [disabled]="atencionForm.invalid" class="neu-button px-6 py-2.5 text-sm font-bold text-psico-dark hover:text-psico-light disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center">
+        Guardar Paciente
+      </button>
+    </div>
+
+  </form>
+</div>

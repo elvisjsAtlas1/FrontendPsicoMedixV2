@@ -1,0 +1,161 @@
+<!-- src/app/modules/atenciones/pages/atenciones-page/atenciones-page.component.html -->
+<app-main-layout>
+  <div class="max-w-7xl mx-auto font-sans">
+
+    <!-- Encabezado -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+      <h1 class="text-3xl font-black text-psico-dark uppercase tracking-wide drop-shadow-sm">Atenciones Generales</h1>
+      <button
+        (click)="irANuevo()"
+        class="neu-button px-5 py-2.5 flex items-center text-sm font-bold transition-all"
+      >
+        <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+        </svg>
+        Ingresar Nuevo Paciente
+      </button>
+    </div>
+
+    <!-- ✅ Usamos el Async Pipe y desestructuramos los datos -->
+    <ng-container *ngIf="pacientesData$ | async as data">
+
+      <!-- Mensaje de error -->
+      <div *ngIf="data.error" class="mb-6 neu-pressed p-4 border-l-4 border-red-400 rounded-xl">
+        <p class="text-sm font-bold text-red-600">{{ data.error }}</p>
+      </div>
+
+      <!-- Barra de búsqueda y Contador -->
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+
+        <div class="flex-1 w-full max-w-2xl">
+          <!-- Separé el input del botón con un 'gap-3' para que ambos mantengan su propio relieve 3D -->
+          <div class="flex items-center gap-3">
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              (keyup.enter)="buscar()"
+              placeholder="Buscar por nombre, DNI o código..."
+              class="neu-input flex-1 px-5 py-3 text-sm focus:outline-none"
+            />
+            <button
+              (click)="buscar()"
+              class="neu-button px-6 py-3 text-sm font-bold flex items-center justify-center"
+            >
+              Buscar
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-shrink-0">
+          <span class="text-xs font-bold text-psico-dark bg-indigo-100/60 inline-block px-4 py-2 rounded-xl shadow-sm border border-white/50 uppercase tracking-wider">
+            Mostrando {{ data.items.length }} de {{ data.totalItems }}
+          </span>
+        </div>
+      </div>
+
+      <!-- ✅ Spinner de carga -->
+      <div *ngIf="data.loading" class="flex justify-center py-12">
+        <svg class="animate-spin h-10 w-10 text-psico-light drop-shadow-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+
+      <!-- ✅ Tabla de pacientes -->
+      <div *ngIf="!data.loading" class="neu-card p-4 sm:p-6 overflow-hidden mb-8">
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm text-left">
+            <thead>
+            <tr class="text-psico-light text-xs uppercase tracking-widest border-b border-white/60">
+              <th scope="col" class="px-4 py-4 font-bold">Código</th>
+              <th scope="col" class="px-4 py-4 font-bold">Paciente</th>
+              <th scope="col" class="px-4 py-4 font-bold">DNI</th>
+              <th scope="col" class="px-4 py-4 font-bold text-center">Fecha Atención</th>
+              <th scope="col" class="px-4 py-4 font-bold text-center">Estado</th>
+              <th scope="col" class="px-4 py-4 font-bold text-center">Acciones</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-white/40">
+
+            <!-- Sin pacientes -->
+            <tr *ngIf="data.items.length === 0">
+              <td colspan="6" class="px-6 py-8 text-center text-sm font-bold text-gray-500">
+                No hay pacientes registrados con esos criterios.
+              </td>
+            </tr>
+
+            <!-- Lista de pacientes -->
+            <tr *ngFor="let paciente of data.items" class="hover:bg-white/30 transition-colors duration-200">
+              <td class="px-4 py-4 font-bold text-psico-dark whitespace-nowrap">
+                {{ paciente.CodigoPaciente || 'N/A' }}
+              </td>
+              <td class="px-4 py-4 font-semibold text-gray-700 whitespace-nowrap">
+                {{ paciente.Nombres }} {{ paciente.Apellidos }}
+              </td>
+              <td class="px-4 py-4 text-gray-500 whitespace-nowrap">
+                {{ paciente.DNI || '—' }}
+              </td>
+              <td class="px-4 py-4 text-gray-500 text-center whitespace-nowrap font-medium">
+                {{ paciente.FechaAtencion | date:'dd/MM/yyyy' }}
+              </td>
+              <td class="px-4 py-4 text-center whitespace-nowrap">
+                <!-- Badge Neumórfico Hundido -->
+                <span class="px-3 py-1 inline-flex text-xs font-bold rounded-lg neu-pressed"
+                      [ngClass]="{'text-emerald-600': paciente.Estado !== 'Inactivo', 'text-red-500': paciente.Estado === 'Inactivo'}">
+                    {{ paciente.Estado || 'Activo' }}
+                  </span>
+              </td>
+              <td class="px-4 py-4 text-center whitespace-nowrap text-xs font-bold space-x-3">
+                <button (click)="irAEditar(paciente.Id!)" class="text-psico-light hover:text-psico-dark transition-colors">
+                  Editar
+                </button>
+                <button (click)="verDetalle(paciente.Id!)" class="text-indigo-500 hover:text-indigo-800 transition-colors">
+                  Ver
+                </button>
+                <button (click)="eliminarPaciente(paciente.Id!)" class="text-red-400 hover:text-red-600 transition-colors">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ✅ Paginación -->
+      <div *ngIf="!data.loading && data.totalPages > 1" class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-2">
+
+        <div class="text-sm font-bold text-gray-500 hidden sm:block">
+          Mostrando <span class="text-psico-dark">{{ (page - 1) * limit + 1 }}</span>
+          a <span class="text-psico-dark">{{ Math.min(page * limit, data.totalItems) }}</span>
+          de <span class="text-psico-dark">{{ data.totalItems }}</span>
+        </div>
+
+        <nav class="flex items-center gap-2" aria-label="Pagination">
+          <!-- Botón Anterior -->
+          <button (click)="cambiarPagina(page - 1)" [disabled]="page === 1"
+                  class="neu-button px-4 py-2 text-sm font-bold text-gray-500 hover:text-psico-dark disabled:opacity-50 disabled:cursor-not-allowed">
+            &larr; Ant
+          </button>
+
+          <!-- Números de Página -->
+          <div class="hidden sm:flex gap-2">
+            <button *ngFor="let p of [].constructor(data.totalPages); let i = index"
+                    (click)="cambiarPagina(i + 1)"
+                    [ngClass]="page === i + 1 ? 'neu-pressed text-psico-light' : 'neu-button text-gray-500 hover:text-psico-dark'"
+                    class="w-10 h-10 flex items-center justify-center rounded-xl text-sm font-bold transition-all">
+              {{ i + 1 }}
+            </button>
+          </div>
+
+          <!-- Botón Siguiente -->
+          <button (click)="cambiarPagina(page + 1)" [disabled]="page === data.totalPages"
+                  class="neu-button px-4 py-2 text-sm font-bold text-gray-500 hover:text-psico-dark disabled:opacity-50 disabled:cursor-not-allowed">
+            Sig &rarr;
+          </button>
+        </nav>
+
+      </div>
+    </ng-container>
+  </div>
+</app-main-layout>

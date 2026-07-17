@@ -1,0 +1,47 @@
+/* Color base para todo el fondo y los elementos */
+.bg-psico-base {
+  background-color: #e8eef2;
+}
+
+/* Colores corporativos extraídos del logo */
+.text-psico-dark { color: #124076; } /* Azul oscuro del texto "PSICOSALUD" */
+.text-psico-light { color: #3b82f6; } /* Azul del isotipo "Psi" */
+
+/* Efecto Neumorfismo: Tarjetas elevadas (Outward) */
+.neu-card {
+  background: #e8eef2;
+  box-shadow: 10px 10px 20px #c5cbd0,
+  -10px -10px 20px #ffffff;
+  border-radius: 1.25rem; /* 20px */
+}
+
+/* Efecto Neumorfismo: Elementos hundidos (Inward) - Ideal para fondos de iconos */
+.neu-pressed {
+  background: #e8eef2;
+  box-shadow: inset 5px 5px 10px #c5cbd0,
+  inset -5px -5px 10px #ffffff;
+  border-radius: 50%; /* Circular para iconos */
+}
+
+/* Efecto Neumorfismo: Botones interactivos */
+.neu-button {
+  background: #e8eef2;
+  box-shadow: 6px 6px 12px #c5cbd0,
+  -6px -6px 12px #ffffff;
+  transition: all 0.2s ease-in-out;
+  border-radius: 1rem;
+}
+
+/* Al presionar o pasar el mouse por el botón, se hunde */
+.neu-button:hover {
+  box-shadow: inset 4px 4px 8px #c5cbd0,
+  inset -4px -4px 8px #ffffff;
+}
+
+/* Contenedor hundido para errores o alertas suaves */
+.neu-alert {
+  background: #e8eef2;
+  box-shadow: inset 4px 4px 8px #d6c5c5,
+  inset -4px -4px 8px #ffffff;
+  border-radius: 0.75rem;
+}

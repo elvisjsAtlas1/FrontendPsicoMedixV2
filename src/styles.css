@@ -1,1 +1,86 @@
 /* You can add global styles to this file, and also import other style files */
+/* =========================================================
+   PALETA PSICOMEDIX PRO (Neumorfismo Pastel)
+   ========================================================= */
+:root {
+  /* Fondo principal: Azul pastel muy suave extraído de la paleta */
+  --pastel-bg: #E3EBF3;
+
+  /* Sombras calculadas a partir del fondo pastel */
+  --pastel-shadow-dark: #C1C8D0;
+  --pastel-shadow-light: #FFFFFF;
+
+  /* Colores corporativos del Logo PsicoMedix PRO */
+  --psico-navy: #0E335E; /* Azul marino oscuro del texto */
+  --psico-teal: #2A9CB0; /* Turquesa/Cian del cerebro */
+
+  /* Fondo específico para los inputs (Más claro para resaltar) */
+  --input-bg: #F0F4F8;
+}
+
+/* Clases de texto y fondo base */
+.bg-psico-base { background-color: var(--pastel-bg); }
+.text-psico-dark { color: var(--psico-navy); }
+.text-psico-light { color: var(--psico-teal); }
+
+/* =========================================================
+   COMPONENTES NEUMÓRFICOS
+   ========================================================= */
+
+/* 1. Tarjetas (Cards) - Sobresalen del fondo */
+.neu-card {
+  background: var(--pastel-bg);
+  box-shadow: 9px 9px 18px var(--pastel-shadow-dark),
+  -9px -9px 18px var(--pastel-shadow-light);
+  border-radius: 1.25rem;
+}
+
+/* 2. Elementos Hundidos (Contenedores inactivos o tablas) */
+.neu-pressed {
+  background: var(--pastel-bg);
+  box-shadow: inset 5px 5px 10px var(--pastel-shadow-dark),
+  inset -5px -5px 10px var(--pastel-shadow-light);
+}
+
+/* 3. Botones Interactivos */
+.neu-button {
+  background: var(--pastel-bg);
+  box-shadow: 5px 5px 10px var(--pastel-shadow-dark),
+  -5px -5px 10px var(--pastel-shadow-light);
+  border-radius: 0.75rem;
+  color: var(--psico-navy);
+  font-weight: 700;
+  transition: all 0.2s ease-in-out;
+}
+
+.neu-button:hover:not(:disabled) {
+  box-shadow: inset 3px 3px 6px var(--pastel-shadow-dark),
+  inset -3px -3px 6px var(--pastel-shadow-light);
+  color: var(--psico-teal);
+}
+
+/* 4. Campos de Entrada (Inputs) - El contraste perfecto */
+.neu-input {
+  background-color: var(--input-bg);
+  box-shadow: inset 4px 4px 8px var(--pastel-shadow-dark),
+  inset -4px -4px 8px var(--pastel-shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.6); /* Borde blanco sutil */
+  border-radius: 0.75rem;
+  color: var(--psico-navy);
+  transition: all 0.3s ease;
+}
+
+/* Al hacer clic en el input para escribir */
+.neu-input:focus {
+  background-color: #FFFFFF; /* Se ilumina en blanco puro */
+  box-shadow: inset 2px 2px 4px var(--pastel-shadow-dark),
+  inset -2px -2px 4px var(--pastel-shadow-light);
+  outline: none;
+  /* Reemplazamos el ring de Tailwind por un borde turquesa del logo */
+  border: 1px solid var(--psico-teal);
+}
+
+/* 5. Separador del Sidebar (Si aplica) */
+.neu-sidebar {
+  box-shadow: 10px 0 20px rgba(193, 200, 208, 0.4);
+}

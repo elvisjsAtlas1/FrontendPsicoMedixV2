@@ -1,0 +1,101 @@
+<!-- src/app/modules/auth/components/login/login.component.html -->
+<div class="min-h-screen bg-psico-base flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <h1 class="text-center text-4xl font-black tracking-wide text-psico-dark drop-shadow-sm">
+      <span class="text-psico-light">Psico</span>Medix
+    </h1>
+    <h2 class="mt-4 text-center text-2xl font-bold text-gray-500">
+      Iniciar Sesión
+    </h2>
+  </div>
+
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <!-- Contenedor elevado -->
+    <div class="neu-card py-8 px-4 sm:px-10 border border-white/40">
+
+      <!-- Mensaje de error -->
+      <div *ngIf="errorMessage" class="mb-6 neu-alert p-4 border-l-4 border-red-400">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm font-medium text-red-600">{{ errorMessage }}</p>
+          </div>
+        </div>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+        <!-- Email / Usuario -->
+        <div>
+          <label for="usuarioOCorreo" class="block text-sm font-bold text-psico-dark ml-1 mb-2">
+            Usuario
+          </label>
+          <div class="mt-1">
+            <!-- Input hundido -->
+            <input
+              id="usuarioOCorreo"
+              type="text"
+              formControlName="usuarioOCorreo"
+              class="neu-pressed appearance-none block w-full px-4 py-3 bg-transparent border-none text-psico-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-psico-light sm:text-sm"
+              [class.ring-2]="f['usuarioOCorreo'].invalid && f['usuarioOCorreo'].touched"
+              [class.ring-red-400]="f['usuarioOCorreo'].invalid && f['usuarioOCorreo'].touched"
+              placeholder="admin"
+            />
+          </div>
+          <div *ngIf="f['usuarioOCorreo'].invalid && f['usuarioOCorreo'].touched" class="mt-2 ml-1 text-sm font-medium text-red-500">
+            <span *ngIf="f['usuarioOCorreo'].errors?.['required']">El usuario es requerido</span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-sm font-bold text-psico-dark ml-1 mb-2">
+            Contraseña
+          </label>
+          <div class="mt-1 relative">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              class="neu-pressed appearance-none block w-full px-4 py-3 bg-transparent border-none text-psico-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-psico-light sm:text-sm"
+              [class.ring-2]="f['password'].invalid && f['password'].touched"
+              [class.ring-red-400]="f['password'].invalid && f['password'].touched"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm font-semibold text-gray-500 hover:text-psico-light transition-colors"
+            >
+              {{ showPassword ? 'Ocultar' : 'Mostrar' }}
+            </button>
+          </div>
+          <div *ngIf="f['password'].invalid && f['password'].touched" class="mt-2 ml-1 text-sm font-medium text-red-500">
+            <span *ngIf="f['password'].errors?.['required']">La contraseña es requerida</span>
+            <span *ngIf="f['password'].errors?.['minlength']">La contraseña debe tener al menos 4 caracteres</span>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-2">
+          <!-- Botón elevado -->
+          <button
+            type="submit"
+            [disabled]="loading || loginForm.invalid"
+            class="neu-button w-full flex justify-center items-center py-3 px-4 text-sm font-bold text-psico-dark hover:text-psico-light focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
+          >
+            <svg *ngIf="loading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-psico-light" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            {{ loading ? 'Cargando...' : 'Ingresar al Sistema' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

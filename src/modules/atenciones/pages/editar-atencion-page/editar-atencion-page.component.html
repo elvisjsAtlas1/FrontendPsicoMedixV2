@@ -1,0 +1,71 @@
+<!-- src/app/modules/atenciones/pages/editar-atencion-page/editar-atencion-page.component.html -->
+<app-main-layout>
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-semibold text-gray-900">Editar Ficha de Atención</h1>
+      <button
+        (click)="onCancel()"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+      >
+        Cancelar
+      </button>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="errorMessage" class="mb-4 bg-red-50 border-l-4 border-red-400 p-4">
+      <p class="text-sm text-red-700">{{ errorMessage }}</p>
+    </div>
+
+    <!-- Spinner de carga -->
+    <div *ngIf="loading" class="flex justify-center py-12">
+      <svg class="animate-spin h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </div>
+
+    <!-- ✅ MOSTRAR DATOS DEL PACIENTE EN PANTALLA -->
+    <div *ngIf="!loading && paciente" class="bg-green-50 p-4 rounded mb-4 border border-green-300">
+      <h3 class="font-bold text-green-800 mb-2">✅ PACIENTE CARGADO CORRECTAMENTE</h3>
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <div><strong>ID:</strong> {{ paciente.Id }}</div>
+        <div><strong>Código:</strong> {{ paciente.CodigoPaciente }}</div>
+        <div><strong>DNI:</strong> {{ paciente.DNI }}</div>
+        <div><strong>Nombres:</strong> {{ paciente.Nombres }}</div>
+        <div><strong>Apellidos:</strong> {{ paciente.Apellidos }}</div>
+        <div><strong>Género:</strong> {{ paciente.Genero }}</div>
+        <div><strong>Edad:</strong> {{ paciente.EdadAnos }} años</div>
+        <div><strong>Celular:</strong> {{ paciente.Celular }}</div>
+        <div><strong>Fecha de Atención:</strong> {{ paciente.FechaAtencion | date:'dd/MM/yyyy' }}</div>
+        <div><strong>Motivo:</strong> {{ paciente.MotivoConsulta }}</div>
+        <div><strong>Estado:</strong> {{ paciente.Estado }}</div>
+        <div><strong>Familiares:</strong> {{ paciente.Familiares?.length || 0 }}</div>
+      </div>
+      <!-- ✅ ELIMINADA la línea con el pipe 'length' -->
+      <!-- <p class="mt-2 text-sm text-green-700"><strong>Total de propiedades:</strong> {{ paciente | json | length }}</p> -->
+    </div>
+
+    <!-- ✅ BLOQUE DE DEPURACIÓN - Estado de las condiciones -->
+    <div *ngIf="!loading" class="bg-gray-100 p-4 rounded mb-4 border border-gray-300">
+      <p><strong>loading:</strong> {{ loading }}</p>
+      <p><strong>paciente:</strong> {{ paciente ? 'SI' : 'NO' }}</p>
+      <p><strong>paciente.Id:</strong> {{ paciente?.Id || 'NO' }}</p>
+      <p><strong>paciente.Nombres:</strong> {{ paciente?.Nombres || 'NO' }}</p>
+      <p><strong>Mostrar formulario (!loading && paciente):</strong> {{ (!loading && paciente) ? 'TRUE ✅' : 'FALSE ❌' }}</p>
+    </div>
+
+    <!-- ✅ Formulario -->
+    <ng-container *ngIf="!loading && paciente">
+      <app-atencion-form
+        [paciente]="paciente"
+        (save)="onSave($event)"
+        (cancel)="onCancel()"
+      ></app-atencion-form>
+    </ng-container>
+
+    <!-- Mensaje de no encontrado -->
+    <div *ngIf="!loading && !paciente" class="text-center py-12">
+      <p class="text-gray-500">Paciente no encontrado</p>
+    </div>
+  </div>
+</app-main-layout>

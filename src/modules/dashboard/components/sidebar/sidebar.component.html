@@ -1,0 +1,39 @@
+<aside class="w-64 bg-psico-base min-h-screen flex flex-col fixed left-0 top-0 neu-sidebar border-r border-white/50 z-20">
+
+  <!-- Logo -->
+  <div class="p-6 pt-8 pb-6">
+    <div class="neu-pressed p-4 rounded-2xl text-center">
+      <h1 class="text-2xl font-black tracking-wide text-psico-dark">
+        <span class="text-psico-light">Psico</span>Medix
+      </h1>
+    </div>
+  </div>
+
+  <!-- Menú -->
+  <nav class="flex-1 mt-4 px-2 space-y-2 overflow-y-auto">
+    <a *ngFor="let item of menuItems"
+       [routerLink]="item.disabled ? null : item.route"
+       [class.opacity-50]="item.disabled"
+       [class.cursor-not-allowed]="item.disabled"
+       [class.neu-pressed]="router.url === item.route"
+       [class.text-psico-light]="router.url === item.route"
+       [class.font-bold]="router.url === item.route"
+       [class.text-gray-500]="router.url !== item.route"
+       [class.neu-nav-item]="router.url !== item.route"
+       class="block px-5 py-3 mx-2 rounded-xl transition-all duration-300 font-medium">
+      {{ item.label }}
+    </a>
+  </nav>
+
+  <!-- Botón Cerrar Sesión -->
+  <div class="p-6 mt-auto mb-4">
+    <button (click)="logout()"
+            class="w-full flex items-center justify-center px-4 py-3 text-red-500 font-bold neu-button hover:neu-pressed transition-all rounded-xl">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+      </svg>
+      Cerrar Sesión
+    </button>
+  </div>
+
+</aside>
