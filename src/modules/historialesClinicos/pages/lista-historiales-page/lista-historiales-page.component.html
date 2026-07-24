@@ -1,0 +1,241 @@
+<!-- src/app/modules/historialesClinicos/pages/lista-historiales-page/lista-historiales-page.component.html -->
+<app-main-layout>
+  <div class="w-full font-sans">
+
+    <!-- Encabezado -->
+    <div class="mb-10">
+      <h1 class="text-3xl lg:text-4xl font-black text-psico-dark uppercase tracking-wide drop-shadow-sm">Fichero Clínico General</h1>
+      <p class="text-gray-500 mt-2 font-bold text-sm">Consulta centralizada de expedientes, auditoría médica y línea de tiempo de atenciones.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BUSCADOR NEUMÓRFICO (Estilo panel de control) -->
+    <!-- ============================================================ -->
+    <div class="neu-card p-6 lg:p-8 mb-10 border border-white/40">
+      <div class="flex flex-col md:flex-row gap-6 items-end justify-between">
+
+        <div class="flex-1 w-full max-w-4xl">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 ml-1">Buscar Paciente por DNI</label>
+          <input
+            type="text"
+            [(ngModel)]="dniBusqueda"
+            (keyup.enter)="buscarPorDNI()"
+            placeholder="Ingrese el Documento Nacional de Identidad (ej: 12345678)"
+            class="neu-input w-full px-6 py-4 text-sm focus:outline-none font-medium"
+            maxlength="20"
+          />
+        </div>
+
+        <div class="flex gap-4 w-full md:w-auto">
+          <!-- Botón de acción principal -->
+          <button
+            (click)="buscarPorDNI()"
+            [disabled]="buscando || !dniBusqueda"
+            class="neu-button flex-1 md:flex-none px-8 py-4 text-sm font-bold flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed text-psico-light hover:text-psico-dark transition-all"
+          >
+            <svg *ngIf="buscando" class="animate-spin -ml-1 mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <svg *ngIf="!buscando" class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 21h7a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v11m0 5l4.879-4.879m0 0a3 3 0 104.243-4.242 3 3 0 00-4.243 4.242z"/>
+            </svg>
+            Desplegar Historial
+          </button>
+
+          <!-- Botón Limpiar (Secundario) -->
+          <button
+            (click)="limpiarBusqueda()"
+            type="button"
+            class="neu-card px-6 py-4 text-sm font-bold text-gray-500 hover:text-red-500 transition-colors flex items-center justify-center border border-white/50"
+          >
+            Limpiar
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="errorMessage" class="mb-8 neu-pressed p-5 border-l-4 border-red-400 rounded-xl">
+      <p class="text-sm font-bold text-red-600 flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        {{ errorMessage }}
+      </p>
+    </div>
+
+    <!-- Spinner de carga -->
+    <div *ngIf="loading" class="flex justify-center py-16">
+      <svg class="animate-spin h-12 w-12 text-psico-light drop-shadow-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- RESULTADOS - EXPEDIENTE MÉDICO (Basado en la 2da Imagen) -->
+    <!-- ============================================================ -->
+    <div *ngIf="!loading && pacienteEncontrado" class="neu-card p-6 lg:p-10 mb-8 border border-white/40">
+
+      <!-- Cabecera del Expediente -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-white/60 gap-4">
+        <div>
+          <h2 class="text-2xl lg:text-3xl font-black text-psico-dark tracking-wide">
+            Expediente N° {{ pacienteEncontrado.CodigoPaciente || 'S/N' }}
+          </h2>
+          <p class="text-sm font-bold text-gray-500 mt-2 uppercase tracking-widest">
+            Paciente Acreditado: <span class="text-psico-dark text-base ml-1">{{ pacienteEncontrado.Nombres }} {{ pacienteEncontrado.Apellidos }}</span>
+          </p>
+        </div>
+        <!-- Badge de Estado (Mantenemos tu lógica TS, añadiendo estilo neumórfico) -->
+        <span class="px-5 py-2.5 inline-flex text-xs font-black rounded-xl neu-pressed uppercase tracking-widest shadow-inner border border-white/40"
+              [ngClass]="getEstadoColor(pacienteEncontrado.Estado)">
+          {{ pacienteEncontrado.Estado || 'ACTIVO' }}
+        </span>
+      </div>
+
+      <!-- Datos del Paciente (Bloques Hundidos tipo referencia) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 py-8 border-b border-white/60">
+
+        <div class="neu-pressed p-5 rounded-2xl border border-white/30">
+          <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Documento Nacional (DNI)</p>
+          <p class="font-black text-psico-dark text-lg">{{ pacienteEncontrado.DNI }}</p>
+        </div>
+
+        <div class="neu-pressed p-5 rounded-2xl border border-white/30">
+          <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Género y Edad</p>
+          <p class="font-black text-psico-dark text-lg">{{ pacienteEncontrado.Genero || 'N/E' }} — {{ pacienteEncontrado.EdadAnos || 'N/E' }} años</p>
+        </div>
+
+        <div class="neu-pressed p-5 rounded-2xl border border-white/30">
+          <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Contacto Principal</p>
+          <p class="font-black text-psico-dark text-lg">{{ pacienteEncontrado.Celular || 'No registrado' }}</p>
+        </div>
+
+        <div class="neu-pressed p-5 rounded-2xl border border-white/30">
+          <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Doctor Asignado</p>
+          <p class="font-black text-psico-light text-lg truncate">{{ pacienteEncontrado.DoctorNombre || 'No asignado' }}</p>
+        </div>
+
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- LÍNEA DE TIEMPO DE ATENCIONES -->
+      <!-- ============================================================ -->
+      <div class="pt-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-6">
+          <h3 class="text-xl font-black text-psico-dark tracking-wide">Línea de tiempo de atenciones</h3>
+
+          <!-- Botón Desplegable (Nueva Atención) -->
+          <div class="relative inline-block" style="overflow: visible; z-index: 50;">
+            <button
+              (click)="toggleOpcionesAtencion()"
+              [disabled]="creandoAtencion"
+              class="neu-button px-6 py-3.5 flex items-center text-sm font-bold text-psico-dark hover:text-psico-light transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+              </svg>
+              {{ creandoAtencion ? 'Procesando...' : 'Nueva Acción Médica' }}
+              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <!-- Menú desplegable Neumórfico -->
+            <div *ngIf="mostrarOpcionesAtencion" class="absolute right-0 mt-4 w-72 neu-card p-2 z-50 border border-white/60">
+              <button
+                (click)="iniciarAtencionClinica()"
+                class="w-full text-left px-5 py-4 text-sm font-bold text-psico-dark hover:text-psico-light hover:bg-white/40 rounded-xl transition-colors flex items-center"
+              >
+                <svg class="w-5 h-5 mr-3 text-psico-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+                Evaluación Psicológica Clínica
+              </button>
+              <button
+                disabled
+                class="w-full text-left px-5 py-4 text-sm font-bold text-gray-400 cursor-not-allowed flex items-center opacity-60 mt-1"
+              >
+                <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Próximamente...
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla de Resultados -->
+        <div *ngIf="atenciones.length === 0" class="text-sm font-bold text-gray-500 bg-white/20 p-6 rounded-2xl text-center border border-white/40">
+          No hay atenciones registradas en la línea de tiempo.
+        </div>
+
+        <div *ngIf="atenciones.length > 0" class="neu-pressed rounded-3xl p-3 border border-white/30">
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm text-left">
+              <thead>
+              <tr class="text-gray-500 text-xs uppercase tracking-widest border-b border-white/20">
+                <th class="px-5 py-4 font-black">Fecha / Hora</th>
+                <th class="px-5 py-4 font-black">Código Atenc.</th>
+                <th class="px-5 py-4 font-black">Tipo de Suceso</th>
+                <th class="px-5 py-4 font-black text-center">Estado</th>
+                <th class="px-5 py-4 font-black text-center">Acciones de libro</th>
+              </tr>
+              </thead>
+              <tbody class="divide-y divide-white/20">
+              <tr *ngFor="let atencion of atenciones" class="hover:bg-white/40 transition-colors duration-200">
+                <td class="px-5 py-4 font-bold text-gray-700 whitespace-nowrap">
+                  {{ formatearFecha(atencion.FechaInicio) }}
+                </td>
+                <td class="px-5 py-4 font-black text-psico-dark whitespace-nowrap">
+                  {{ atencion.CodigoAtencion || 'N/A' }}
+                </td>
+                <td class="px-5 py-4 text-psico-light font-bold whitespace-nowrap">
+                  {{ atencion.ServicioNombre }}
+                </td>
+                <td class="px-5 py-4 text-center whitespace-nowrap">
+                  <!-- Badge de Estado (Tabla) -->
+                  <span class="px-4 py-1.5 inline-flex text-[10px] uppercase tracking-widest font-black rounded-lg bg-white/50 shadow-sm border border-white"
+                        [ngClass]="getEstadoAtencionColor(atencion.Estado)">
+                      {{ getEstadoAtencionTexto(atencion.Estado) }}
+                    </span>
+                </td>
+                <td class="px-5 py-4 text-center whitespace-nowrap">
+                  <!-- Botón "Ojo" para ver detalles, similar a tu 2da imagen -->
+                  <button
+                    (click)="verAtencion(atencion.Id)"
+                    class="text-indigo-500 hover:text-indigo-800 transition-colors bg-indigo-100/50 p-2 rounded-lg"
+                    title="Ver Detalles"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mensaje de estado inicial (Watermark/Placeholder) -->
+    <div *ngIf="!loading && !buscando && !pacienteEncontrado && !errorMessage" class="flex flex-col items-center justify-center py-20 opacity-60">
+      <div class="neu-pressed p-8 rounded-full mb-6 border border-white/50">
+        <svg class="w-16 h-16 text-psico-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <h3 class="text-2xl font-black text-psico-dark">Búsqueda de Fichero</h3>
+      <p class="text-gray-500 font-bold mt-2">Utilice el panel superior para cargar un expediente clínico.</p>
+    </div>
+
+  </div>
+</app-main-layout>

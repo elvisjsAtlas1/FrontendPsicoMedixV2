@@ -1,29 +1,29 @@
-// src/app/modules/atenciones/components/atencion-form/atencion-form.component.ts
+// src/app/modules/atenciones/components/paciente-form/paciente-form.component.ts
 
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectorRef, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Paciente } from '../../models/paciente.model';
-import { PacienteFamiliar } from '../../models/paciente-familiar.model';
+import { Paciente } from '../../../models/paciente.model';
+import { PacienteFamiliar } from '../../../models/paciente-familiar.model';
 import {
   EstadoCivil,
   GeneroEvaluado,
   GradoInstruccion,
   ParentescoFamiliar
-} from '../../models/enums.model';
+} from '../../../models/enums.model';
 
 // ✅ Definir constantes
 const DOCTOR_ID_DEFAULT = '2af83fb3-02f2-4523-b0bf-d8264146cc05';
 const RECEPCIONADO_POR_ID_DEFAULT = 'ca97dec1-1859-4943-9c5a-438408902c1c';
 
 @Component({
-  selector: 'app-atencion-form',
+  selector: 'app-paciente-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './atencion-form.component.html',
-  styleUrls: ['./atencion-form.component.css']
+  templateUrl: './paciente-form.component.html',
+  styleUrls: ['./paciente-form.component.css']
 })
-export class AtencionFormComponent implements OnInit, OnChanges {
+export class PacienteFormComponent implements OnInit, OnChanges {
   @Input() paciente: Paciente | null = null;
   @Output() save = new EventEmitter<any>();
   @Output() cancel = new EventEmitter<void>();

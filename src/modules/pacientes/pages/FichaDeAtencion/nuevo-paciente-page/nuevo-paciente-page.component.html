@@ -1,4 +1,4 @@
-<!-- src/app/modules/atenciones/pages/nueva-atencion-page/nueva-atencion-page.component.html -->
+
 <app-main-layout>
   <div class="max-w-7xl mx-auto font-sans">
 
@@ -19,12 +19,12 @@
     </div>
 
     <!-- Formulario -->
-    <app-atencion-form
+    <app-paciente-form
       *ngIf="!loading"
       [paciente]="null"
       (save)="onSave($event)"
       (cancel)="onCancel()"
-    ></app-atencion-form>
+    ></app-paciente-form>
 
   </div>
 </app-main-layout>

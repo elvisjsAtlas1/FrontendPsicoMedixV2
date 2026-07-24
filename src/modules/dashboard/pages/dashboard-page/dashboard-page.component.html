@@ -1,134 +1,137 @@
-<div class="min-h-screen bg-psico-base font-sans">
+<!-- src/app/modules/dashboard/pages/dashboard-page/dashboard-page.component.html -->
+<div class="min-h-screen bg-psico-base font-sans flex">
+
   <!-- Sidebar -->
   <app-sidebar></app-sidebar>
 
-  <!-- Contenido principal -->
-  <main class="ml-64 p-8">
+  <!-- Contenido principal (Cambiamos ml-64 a ml-80) -->
+  <main class="ml-80 flex-1 p-8 lg:p-12 w-full">
+
     <!-- Header -->
-    <div class="mb-10">
-      <h1 class="text-3xl font-bold text-psico-dark drop-shadow-sm">Dashboard</h1>
-      <p class="text-gray-500 mt-1 font-medium">Bienvenido al sistema de gestión clínica</p>
+    <div class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl lg:text-4xl font-black text-psico-dark drop-shadow-sm tracking-wide">Panel de Control Central</h1>
+        <p class="text-gray-500 mt-2 font-bold text-sm">Consola general e infraestructura digital de PsicoMedix.</p>
+      </div>
+      <div class="hidden md:flex neu-pressed px-4 py-2 rounded-full items-center">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+        <span class="text-xs font-bold text-gray-600 tracking-wider">SISTEMA ONLINE</span>
+      </div>
     </div>
 
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+    <!-- Stats Cards (Grid expansivo) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 mb-10 w-full">
 
       <!-- Total Pacientes -->
-      <div class="neu-card p-6 border border-white/40">
-        <div class="flex items-center">
-          <div class="p-4 neu-pressed text-psico-light">
-            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-            </svg>
-          </div>
-          <div class="ml-5">
-            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Pacientes</p>
-            <p class="text-3xl font-bold text-psico-dark mt-1">{{ stats.totalPacientes }}</p>
-          </div>
+      <div class="neu-card p-6 lg:p-8 border border-white/40 flex justify-between items-center transition-transform hover:-translate-y-1 duration-300">
+        <div class="flex flex-col">
+          <p class="text-4xl lg:text-5xl font-black text-psico-dark mb-1">{{ stats.totalPacientes }}</p>
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Pacientes Registrados</p>
+        </div>
+        <div class="p-4 neu-pressed text-psico-light rounded-2xl">
+          <svg class="h-8 w-8 lg:h-10 lg:w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
         </div>
       </div>
 
       <!-- Atenciones Hoy -->
-      <div class="neu-card p-6 border border-white/40">
-        <div class="flex items-center">
-          <div class="p-4 neu-pressed text-emerald-500">
-            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-          </div>
-          <div class="ml-5">
-            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Hoy</p>
-            <p class="text-3xl font-bold text-psico-dark mt-1">{{ stats.atencionesHoy }}</p>
-          </div>
+      <div class="neu-card p-6 lg:p-8 border border-white/40 flex justify-between items-center transition-transform hover:-translate-y-1 duration-300">
+        <div class="flex flex-col">
+          <p class="text-4xl lg:text-5xl font-black text-emerald-600 mb-1">{{ stats.atencionesHoy }}</p>
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Atenciones Hoy</p>
+        </div>
+        <div class="p-4 neu-pressed text-emerald-500 rounded-2xl">
+          <svg class="h-8 w-8 lg:h-10 lg:w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
         </div>
       </div>
 
       <!-- Citas Pendientes -->
-      <div class="neu-card p-6 border border-white/40">
-        <div class="flex items-center">
-          <div class="p-4 neu-pressed text-amber-500">
-            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </div>
-          <div class="ml-5">
-            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Pendientes</p>
-            <p class="text-3xl font-bold text-psico-dark mt-1">{{ stats.citasPendientes }}</p>
-          </div>
+      <div class="neu-card p-6 lg:p-8 border border-white/40 flex justify-between items-center transition-transform hover:-translate-y-1 duration-300">
+        <div class="flex flex-col">
+          <p class="text-4xl lg:text-5xl font-black text-amber-500 mb-1">{{ stats.citasPendientes }}</p>
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Citas Pendientes</p>
+        </div>
+        <div class="p-4 neu-pressed text-amber-500 rounded-2xl">
+          <svg class="h-8 w-8 lg:h-10 lg:w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
         </div>
       </div>
 
       <!-- Doctores Activos -->
-      <div class="neu-card p-6 border border-white/40">
-        <div class="flex items-center">
-          <div class="p-4 neu-pressed text-indigo-500">
-            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-            </svg>
-          </div>
-          <div class="ml-5">
-            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Doctores</p>
-            <p class="text-3xl font-bold text-psico-dark mt-1">{{ stats.doctoresActivos }}</p>
-          </div>
+      <div class="neu-card p-6 lg:p-8 border border-white/40 flex justify-between items-center transition-transform hover:-translate-y-1 duration-300">
+        <div class="flex flex-col">
+          <p class="text-4xl lg:text-5xl font-black text-indigo-500 mb-1">{{ stats.doctoresActivos }}</p>
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Doctores Activos</p>
+        </div>
+        <div class="p-4 neu-pressed text-indigo-500 rounded-2xl">
+          <svg class="h-8 w-8 lg:h-10 lg:w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+          </svg>
         </div>
       </div>
     </div>
 
     <!-- Mensaje de error -->
-    <div *ngIf="errorMessage" class="mb-6 neu-alert p-4 border-l-4 border-red-400">
-      <p class="text-sm font-medium text-red-600 flex items-center">
+    <div *ngIf="errorMessage" class="mb-8 neu-pressed p-5 border-l-4 border-red-400 rounded-xl w-full">
+      <p class="text-sm font-bold text-red-600 flex items-center">
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         {{ errorMessage }}
       </p>
     </div>
 
     <!-- Loading -->
-    <div *ngIf="loading" class="flex justify-center py-12">
-      <svg class="animate-spin h-10 w-10 text-psico-light drop-shadow-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+    <div *ngIf="loading" class="flex justify-center py-12 w-full">
+      <svg class="animate-spin h-12 w-12 text-psico-light drop-shadow-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
       </svg>
     </div>
 
-    <!-- Acciones rápidas -->
-    <div class="neu-card p-8 border border-white/40">
-      <h2 class="text-xl font-bold text-psico-dark mb-6">Acciones Rápidas</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Rutas y Operaciones Críticas -->
+    <div class="neu-card p-8 lg:p-10 border border-white/40 w-full mb-8">
+      <div class="mb-8">
+        <h2 class="text-2xl font-black text-psico-dark tracking-wide">Rutas y Operaciones Críticas</h2>
+        <p class="text-sm font-bold text-gray-500 mt-1">Atajos directos hacia los módulos avanzados de la suite.</p>
+      </div>
 
-        <a routerLink="/atenciones/nuevo"
-           class="flex items-center p-5 neu-button cursor-pointer group">
-          <div class="p-3 neu-pressed text-psico-light group-hover:text-psico-dark transition-colors">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <a routerLink="/pacientes/nuevo"
+           class="flex flex-col items-center justify-center p-8 neu-button cursor-pointer group text-center">
+          <div class="p-4 neu-pressed text-psico-light group-hover:text-psico-dark transition-colors mb-4 rounded-full">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
           </div>
-          <span class="ml-4 text-psico-dark font-semibold">Nueva Atención</span>
+          <span class="text-lg text-psico-dark font-black tracking-wide">Nuevo Paciente</span>
         </a>
 
-        <a routerLink="/atenciones"
-           class="flex items-center p-5 neu-button cursor-pointer group">
-          <div class="p-3 neu-pressed text-emerald-500 group-hover:text-emerald-700 transition-colors">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+        <a routerLink="/pacientes"
+           class="flex flex-col items-center justify-center p-8 neu-button cursor-pointer group text-center">
+          <div class="p-4 neu-pressed text-emerald-500 group-hover:text-emerald-700 transition-colors mb-4 rounded-full">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
             </svg>
           </div>
-          <span class="ml-4 text-psico-dark font-semibold">Ver Atenciones</span>
+          <span class="text-lg text-psico-dark font-black tracking-wide">Fichero Clínico</span>
         </a>
 
         <!-- Opción deshabilitada -->
-        <div class="flex items-center p-5 neu-card opacity-60 cursor-not-allowed">
-          <div class="p-3 neu-pressed text-gray-400">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex flex-col items-center justify-center p-8 neu-card opacity-60 cursor-not-allowed text-center">
+          <div class="p-4 neu-pressed text-gray-400 mb-4 rounded-full">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
           </div>
-          <span class="ml-4 text-gray-500 font-medium">Reportes (Próximo)</span>
+          <span class="text-lg text-gray-500 font-black tracking-wide">Reportes Analíticos</span>
         </div>
 
       </div>
     </div>
+
   </main>
 </div>

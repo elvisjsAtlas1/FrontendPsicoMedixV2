@@ -1,21 +1,23 @@
-// src/app/modules/atenciones/pages/editar-atencion-page/editar-atencion-page.component.ts
+// src/app/modules/atenciones/pages/editar-paciente-page-home/editar-paciente-page-home.component.ts
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { PacienteService } from '../../services/paciente.service';
-import { Paciente } from '../../models/paciente.model';
-import { AtencionFormComponent } from '../../components/atencion-form/atencion-form.component';
-import {MainLayoutComponent} from '../../../../app/modules/shared/layouts/main-layout/main-layout.component';
+
+import { PacienteFormComponent } from '../paciente-form/paciente-form.component';
+import {MainLayoutComponent} from '../../../../../app/modules/shared/layouts/main-layout/main-layout.component';
+import {Paciente} from '../../../models/paciente.model';
+import {PacienteService} from '../../../services/paciente.service';
+
 
 
 @Component({
-  selector: 'app-editar-atencion-page',
+  selector: 'app-editar-paciente-page',
   standalone: true,
-  imports: [CommonModule, RouterModule, AtencionFormComponent, MainLayoutComponent],
-  templateUrl: './editar-atencion-page.component.html',
-  styleUrls: ['./editar-atencion-page.component.css']
+  imports: [CommonModule, RouterModule, PacienteFormComponent, MainLayoutComponent],
+  templateUrl: './editar-paciente-page.component.html',
+  styleUrls: ['./editar-paciente-page.component.css']
 })
-export class EditarAtencionPageComponent implements OnInit {
+export class EditarPacientePageComponent implements OnInit {
   paciente: Paciente | null = null;
   loading = true;
   saving = false;
@@ -24,10 +26,10 @@ export class EditarAtencionPageComponent implements OnInit {
   pacienteCargado = false; // ✅ Bandera para controlar la carga
 
   constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private pacienteService: PacienteService,
-    private cdr: ChangeDetectorRef
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+    private readonly pacienteService: PacienteService,
+    private readonly cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -148,7 +150,7 @@ export class EditarAtencionPageComponent implements OnInit {
         this.saving = false;
         console.log('✅ Paciente actualizado:', response);
         if (response.exitoso) {
-          this.router.navigate(['/atenciones']);
+          this.router.navigate(['/pacientes']);
         } else {
           this.errorMessage = response.mensaje || 'Error al actualizar';
         }
@@ -162,6 +164,6 @@ export class EditarAtencionPageComponent implements OnInit {
   }
 
   onCancel(): void {
-    this.router.navigate(['/atenciones']);
+    this.router.navigate(['/pacientes']);
   }
 }

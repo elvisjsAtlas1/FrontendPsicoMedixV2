@@ -1,27 +1,26 @@
-// src/app/modules/atenciones/pages/nueva-atencion-page/nueva-atencion-page.component.ts
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import { PacienteService } from '../../services/paciente.service';
-import { Paciente } from '../../models/paciente.model';
-import { AtencionFormComponent } from '../../components/atencion-form/atencion-form.component';
-import {MainLayoutComponent} from '../../../../app/modules/shared/layouts/main-layout/main-layout.component';
+import {MainLayoutComponent} from '../../../../../app/modules/shared/layouts/main-layout/main-layout.component';
+import {PacienteService} from '../../../services/paciente.service';
+import {PacienteFormComponent} from '../paciente-form/paciente-form.component';
 
 
 @Component({
-  selector: 'app-nueva-atencion-page',
+  selector: 'app-nuevo-paciente-page',
   standalone: true,
-  imports: [CommonModule, RouterModule, AtencionFormComponent, MainLayoutComponent],
-  templateUrl: './nueva-atencion-page.component.html',
-  styleUrls: ['./nueva-atencion-page.component.css']
+  imports: [CommonModule, RouterModule,PacienteFormComponent, MainLayoutComponent],
+  templateUrl: './nuevo-paciente-page.component.html',
+  styleUrls: ['./nuevo-paciente-page.component.css']
 })
-export class NuevaAtencionPageComponent {
+export class NuevoPacientePageComponent {
   loading = false;
   errorMessage = '';
 
   constructor(
-    private pacienteService: PacienteService,
-    private router: Router
+    private readonly pacienteService: PacienteService,
+    private readonly router: Router
   ) {}
 
   onSave(paciente: any): void {
@@ -35,7 +34,7 @@ export class NuevaAtencionPageComponent {
         this.loading = false;
         console.log('✅ Paciente guardado:', response);
         if (response.exitoso) {
-          this.router.navigate(['/atenciones']);
+          this.router.navigate(['/pacientes']);
         } else {
           this.errorMessage = response.mensaje || 'Error al guardar';
         }
@@ -49,6 +48,6 @@ export class NuevaAtencionPageComponent {
   }
 
   onCancel(): void {
-    this.router.navigate(['/atenciones']);
+    this.router.navigate(['/pacientes']);
   }
 }

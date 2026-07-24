@@ -1,8 +1,8 @@
-<!-- src/app/modules/atenciones/pages/editar-atencion-page/editar-atencion-page.component.html -->
+<!-- src/app/modules/pacientes/pages/FichaDeAtencion/editar-paciente-page/editar-paciente-page.component.html -->
 <app-main-layout>
   <div class="max-w-7xl mx-auto">
     <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-semibold text-gray-900">Editar Ficha de Atención</h1>
+      <h1 class="text-2xl font-semibold text-gray-900">Editar Ficha de Atencion en Salud Mental</h1>
       <button
         (click)="onCancel()"
         class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
@@ -41,8 +41,6 @@
         <div><strong>Estado:</strong> {{ paciente.Estado }}</div>
         <div><strong>Familiares:</strong> {{ paciente.Familiares?.length || 0 }}</div>
       </div>
-      <!-- ✅ ELIMINADA la línea con el pipe 'length' -->
-      <!-- <p class="mt-2 text-sm text-green-700"><strong>Total de propiedades:</strong> {{ paciente | json | length }}</p> -->
     </div>
 
     <!-- ✅ BLOQUE DE DEPURACIÓN - Estado de las condiciones -->
@@ -54,13 +52,13 @@
       <p><strong>Mostrar formulario (!loading && paciente):</strong> {{ (!loading && paciente) ? 'TRUE ✅' : 'FALSE ❌' }}</p>
     </div>
 
-    <!-- ✅ Formulario -->
+    <!-- ✅ Formulario - USAR app-paciente-form (NO app-editar-paciente-page) -->
     <ng-container *ngIf="!loading && paciente">
-      <app-atencion-form
+      <app-paciente-form
         [paciente]="paciente"
         (save)="onSave($event)"
         (cancel)="onCancel()"
-      ></app-atencion-form>
+      ></app-paciente-form>
     </ng-container>
 
     <!-- Mensaje de no encontrado -->

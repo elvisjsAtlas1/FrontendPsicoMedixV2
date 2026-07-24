@@ -47,4 +47,8 @@ export class PacienteService {
   delete(id: string): Observable<ApiResponse<void>> {
     return this.http.delete<ApiResponse<void>>(`${this.apiUrl}/Pacientes/${id}`);
   }
+
+  getByDni(dni: string): Observable<ApiResponse<any>> {
+    return this.http.get<ApiResponse<any>>(`${this.apiUrl}/Pacientes/dni/${dni}`);
+  }
 }

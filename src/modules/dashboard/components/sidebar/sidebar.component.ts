@@ -14,8 +14,9 @@ import { AuthService } from '../../../auth/services/auth.service';
 export class SidebarComponent {
   menuItems = [
     { label: 'Dashboard', route: '/dashboard', disabled: false },
-    { label: 'Atenciones', route: '/atenciones', disabled: false },
-    { label: 'Pacientes', route: '/pacientes', disabled: true },
+    { label: 'Atenciones', route: '/atenciones', disabled: true },
+    { label: 'Pacientes', route: '/pacientes', disabled: false },
+    { label: 'Historial Clínico', route: '/historial', disabled: false },
     { label: 'Citas', route: '/citas', disabled: true },
     { label: 'Reportes', route: '/reportes', disabled: true },
     { label: 'Configuración', route: '/configuracion', disabled: true }

@@ -1,25 +1,25 @@
-// src/app/modules/atenciones/pages/atenciones-page/atenciones-page.component.ts
+// src/app/modules/atenciones/pages/paciente-page-home/paciente-page-home.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Observable, BehaviorSubject, of } from 'rxjs';
 import { switchMap, map, catchError, startWith } from 'rxjs/operators';
-import { PacienteService } from '../../services/paciente.service';
-import { Paciente } from '../../models/paciente.model';
-import {MainLayoutComponent} from '../../../../app/modules/shared/layouts/main-layout/main-layout.component';
+import { PacienteService } from '../../../services/paciente.service';
+import { Paciente } from '../../../models/paciente.model';
+import {MainLayoutComponent} from '../../../../../app/modules/shared/layouts/main-layout/main-layout.component';
 
 
 @Component({
-  selector: 'app-atenciones-page',
+  selector: 'app-paciente-page-home',
   standalone: true,
   imports: [CommonModule, RouterModule, FormsModule, MainLayoutComponent],
-  templateUrl: './atenciones-page.component.html',
-  styleUrls: ['./atenciones-page.component.css']
+  templateUrl: './paciente-page-home.component.html',
+  styleUrls: ['./paciente-page-home.component.css']
 })
-export class AtencionesPageComponent implements OnInit {
+export class PacientePageHomeComponent implements OnInit {
   // ✅ BehaviorSubject para manejar la paginación y búsqueda
-  private paramsSubject = new BehaviorSubject<{
+  private readonly paramsSubject = new BehaviorSubject<{
     page: number;
     limit: number;
     search: string;
@@ -164,12 +164,12 @@ export class AtencionesPageComponent implements OnInit {
   Math = Math;
 
   constructor(
-    private pacienteService: PacienteService,
-    private router: Router
+    private readonly pacienteService: PacienteService,
+    private readonly router: Router
   ) {}
 
   ngOnInit(): void {
-    console.log('🔄 AtencionesPageComponent inicializado');
+    console.log('🔄 PacientePageHomeComponent inicializado');
   }
 
   // ✅ Método para buscar
@@ -197,15 +197,15 @@ export class AtencionesPageComponent implements OnInit {
 
   // ✅ Navegación
   irANuevo(): void {
-    this.router.navigate(['/atenciones/nuevo']);
+    this.router.navigate(['/pacientes/nuevo']);
   }
 
   irAEditar(id: string): void {
-    this.router.navigate(['/atenciones/editar', id]);
+    this.router.navigate(['/pacientes/editar', id]);
   }
 
-  verDetalle(id: string): void {
-    this.router.navigate(['/atenciones/detalle', id]);
+  verHistorial(pacienteId: string): void {
+    this.router.navigate(['/historial/paciente', pacienteId]);
   }
 
   // ✅ Eliminar paciente

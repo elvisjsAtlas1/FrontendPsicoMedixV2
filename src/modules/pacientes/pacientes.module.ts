@@ -1,14 +1,14 @@
-// src/app/modules/atenciones/atenciones.module.ts
+// src/app/modules/atenciones/pacientes.module.ts
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
 
-import { AtencionFormComponent } from './components/atencion-form/atencion-form.component';
+import { PacienteFormComponent } from './pages/FichaDeAtencion/paciente-form/paciente-form.component';
 
 
-import { NuevaAtencionPageComponent } from './pages/nueva-atencion-page/nueva-atencion-page.component';
+import { NuevoPacientePageComponent } from './pages/FichaDeAtencion/nuevo-paciente-page/nuevo-paciente-page.component';
 
 
 import { PacienteService } from './services/paciente.service';
@@ -21,10 +21,10 @@ import { PacienteService } from './services/paciente.service';
     CommonModule,
     ReactiveFormsModule,
     RouterModule,
-    AtencionFormComponent,
-    NuevaAtencionPageComponent
+    PacienteFormComponent,
+    NuevoPacientePageComponent
   ],
   providers: [PacienteService],
-  exports: [AtencionFormComponent]
+  exports: [PacienteFormComponent]
 })
-export class AtencionesModule { }
+export class PacientesModule { }
