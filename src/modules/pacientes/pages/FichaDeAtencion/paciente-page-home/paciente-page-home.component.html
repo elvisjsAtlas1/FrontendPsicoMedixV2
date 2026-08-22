@@ -1,92 +1,173 @@
 <!-- src/app/modules/atenciones/pages/paciente-page-home/paciente-page-home.component.html -->
 <app-main-layout>
-  <div class="w-full font-sans">
+  <div class="w-full font-sans max-w-7xl mx-auto px-4 py-6 bg-[#F4F8FA] min-h-screen transition-all duration-300">
 
-    <!-- Encabezado -->
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-5">
-      <div>
-        <h1 class="text-3xl lg:text-4xl font-black text-psico-dark uppercase tracking-wide drop-shadow-sm">Directorio de Pacientes</h1>
-        <p class="text-gray-500 mt-2 font-bold text-sm">Gestión centralizada y control del historial clínico.</p>
+    <!-- Top Bar (Estilo exacto "Resumen de hoy" de EDUCA) -->
+    <div class="flex justify-between items-center mb-4">
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] font-black text-slate-500 uppercase tracking-widest">PANEL OPERATIVO</span>
+        <span class="px-3 py-1 bg-sky-100 text-[#0077C8] rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">
+          MODO CLÍNICA
+        </span>
       </div>
-      <button (click)="irANuevo()" class="neu-button px-6 py-3.5 flex items-center text-sm font-bold transition-all">
-        <svg class="-ml-1 mr-2 h-5 w-5 text-psico-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
-        </svg>
-        Registrar Nuevo Paciente
+      <div class="px-4 py-1.5 bg-white border border-slate-200 text-[#0B4371] font-black text-xs rounded-full shadow-sm tracking-wide">
+        {{ today | date:'dd/MM/yyyy' }}
+      </div>
+    </div>
+
+    <!-- Título y Botón Principal -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 border-b border-slate-200/60 pb-6">
+      <div>
+        <h1 class="text-3xl lg:text-4xl font-black text-[#0B4371] tracking-tight">Directorio de Pacientes</h1>
+        <p class="text-slate-500 mt-1.5 text-xs font-bold uppercase tracking-widest">GESTIÓN CLÍNICA · {{ (pacientesData$ | async)?.totalItems || 0 }} REGISTROS ACTIVOS</p>
+      </div>
+
+      <button (click)="irANuevo()" class="bg-[#0B4371] hover:bg-[#0077C8] text-white px-6 py-3 rounded-2xl shadow-md hover:shadow-lg flex items-center text-sm font-bold transition-all transform hover:-translate-y-0.5">
+        <svg class="mr-2 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        Nuevo Registro
       </button>
     </div>
 
     <!-- Async Pipe -->
     <ng-container *ngIf="pacientesData$ | async as data">
 
-      <div *ngIf="data.error" class="mb-8 neu-pressed p-5 border-l-4 border-red-400 rounded-xl">
-        <p class="text-sm font-bold text-red-600 flex items-center">
-          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          {{ data.error }}
-        </p>
+      <!-- Alerta Moderna (Estilo Toast Integrado) -->
+      <div *ngIf="data.error" class="mb-6 bg-rose-50/80 border border-rose-200 p-4 rounded-2xl flex items-start gap-3 shadow-sm animate-fade-in">
+        <div class="mt-0.5 text-rose-600 bg-white p-1 rounded-full shadow-sm">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-black text-rose-800 tracking-wide">Inconveniente detectado</h3>
+          <p class="text-xs font-bold text-rose-600 mt-0.5">{{ data.error }}</p>
+        </div>
       </div>
 
-      <!-- Barra de búsqueda -->
-      <div class="mb-8 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-        <div class="flex-1 w-full max-w-3xl">
-          <div class="flex items-center gap-4">
-            <input
-              type="text"
-              [(ngModel)]="searchTerm"
-              (keyup.enter)="buscar()"
-              placeholder="Buscar por nombre, apellidos, DNI o código..."
-              class="neu-input flex-1 px-6 py-3.5 text-sm focus:outline-none"
-            />
-            <button (click)="buscar()" class="neu-button px-8 py-3.5 text-sm font-bold flex items-center justify-center">
-              Buscar
-            </button>
+      <!-- Barra de búsqueda Estilo Widget -->
+      <div class="mb-6 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-center">
+        <div class="flex-1 w-full relative">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
           </div>
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="buscar()"
+            placeholder="Buscar por nombre, DNI o código..."
+            class="w-full pl-11 pr-4 py-3 bg-[#F4F8FA] border-none rounded-xl text-slate-700 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-100 text-sm transition-all"
+          />
         </div>
+        <button (click)="buscar()" class="w-full sm:w-auto bg-[#F4F8FA] hover:bg-sky-50 text-[#0B4371] border border-slate-200 hover:border-sky-200 px-8 py-3 rounded-xl text-sm font-bold transition-all shadow-sm">
+          Buscar Paciente
+        </button>
       </div>
 
       <!-- Spinner -->
       <div *ngIf="data.loading" class="flex justify-center py-16">
-        <svg class="animate-spin h-12 w-12 text-psico-light drop-shadow-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
+        <div class="w-12 h-12 border-4 border-slate-200 border-t-[#0077C8] rounded-full animate-spin"></div>
       </div>
 
-      <!-- Tabla -->
-      <div *ngIf="!data.loading" class="neu-card p-6 lg:p-8 overflow-hidden mb-8">
-        <div class="overflow-x-auto">
-          <table class="min-w-full text-sm text-left">
+      <!-- Tabla Estilo Widget Card -->
+      <div *ngIf="!data.loading" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-6">
+
+        <!-- Cabecera de la tabla -->
+        <div class="px-6 py-5 border-b border-slate-100 bg-white flex justify-between items-center">
+          <div>
+            <h2 class="text-base font-black text-[#0B4371]">Listado General</h2>
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Base de datos de pacientes</p>
+          </div>
+
+          <div class="flex items-center gap-2 bg-[#F4F8FA] p-1.5 rounded-xl border border-slate-100">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-2">Mostrar</span>
+            <select [(ngModel)]="limit" (change)="buscar()" class="bg-white border-none text-[#0B4371] px-2 py-1 rounded-lg text-xs font-black focus:outline-none cursor-pointer shadow-sm">
+              <option [value]="5">5</option>
+              <option [value]="10">10</option>
+              <option [value]="25">25</option>
+              <option [value]="50">50</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto p-4">
+          <table class="min-w-full text-sm text-left border-separate border-spacing-y-2.5">
             <thead>
-            <tr class="text-psico-light text-xs uppercase tracking-widest border-b border-white/60">
-              <th scope="col" class="px-5 py-5 font-bold">Código</th>
-              <th scope="col" class="px-5 py-5 font-bold">Paciente</th>
-              <th scope="col" class="px-5 py-5 font-bold">DNI</th>
-              <th scope="col" class="px-5 py-5 font-bold text-center">Última Atención</th>
-              <th scope="col" class="px-5 py-5 font-bold text-center">Estado</th>
-              <th scope="col" class="px-5 py-5 font-bold text-center">Acciones</th>
+            <tr class="text-slate-400 text-[10px] uppercase tracking-widest">
+              <th scope="col" class="px-4 py-2 font-black">Código</th>
+              <th scope="col" class="px-4 py-2 font-black">Paciente</th>
+              <th scope="col" class="px-4 py-2 font-black">DNI</th>
+              <th scope="col" class="px-4 py-2 font-black text-center">F. Atención</th>
+              <th scope="col" class="px-4 py-2 font-black text-center">Estado</th>
+              <th scope="col" class="px-4 py-2 font-black text-center">Gestión y Acciones</th>
             </tr>
             </thead>
-            <tbody class="divide-y divide-white/40">
+            <tbody>
             <tr *ngIf="data.items.length === 0">
-              <td colspan="6" class="px-6 py-12 text-center text-base font-bold text-gray-500">
-                No se encontraron pacientes registrados.
+              <td colspan="6" class="px-6 py-16 text-center bg-[#F4F8FA] rounded-2xl border border-dashed border-slate-200">
+                <div class="flex flex-col items-center justify-center">
+                  <svg class="w-12 h-12 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                  <span class="text-sm font-bold text-slate-500">No hay pacientes registrados en este momento.</span>
+                </div>
               </td>
             </tr>
-            <tr *ngFor="let paciente of data.items" class="hover:bg-white/30 transition-colors duration-200">
-              <td class="px-5 py-4 font-black text-psico-dark whitespace-nowrap tracking-wide">{{ paciente.CodigoPaciente || 'N/A' }}</td>
-              <td class="px-5 py-4 font-bold text-gray-700 whitespace-nowrap">{{ paciente.Nombres }} {{ paciente.Apellidos }}</td>
-              <td class="px-5 py-4 text-gray-600 font-medium whitespace-nowrap">{{ paciente.DNI || '—' }}</td>
-              <td class="px-5 py-4 text-gray-500 text-center whitespace-nowrap font-medium">{{ paciente.FechaAtencion | date:'dd/MM/yyyy' }}</td>
-              <td class="px-5 py-4 text-center whitespace-nowrap">
-                  <span class="px-4 py-1.5 inline-flex text-xs font-bold rounded-lg neu-pressed"
-                        [ngClass]="{'text-emerald-600': paciente.Estado !== 'Inactivo', 'text-red-500': paciente.Estado === 'Inactivo'}">
+
+            <tr *ngFor="let paciente of data.items" class="bg-white border border-slate-100 shadow-sm rounded-2xl hover:shadow-md transition-shadow group">
+
+              <!-- Código -->
+              <td class="px-4 py-3.5 font-black text-[#0B4371] whitespace-nowrap rounded-l-2xl border-t border-b border-l border-slate-100">
+                <div class="flex items-center">
+                  <div class="w-2 h-2 rounded-full bg-[#0077C8] mr-2.5 opacity-60"></div>
+                  {{ paciente.CodigoPaciente || 'N/A' }}
+                </div>
+              </td>
+
+              <!-- Paciente -->
+              <td class="px-4 py-3.5 font-bold text-slate-700 whitespace-nowrap border-t border-b border-slate-100">
+                {{ paciente.Nombres }} {{ paciente.Apellidos }}
+              </td>
+
+              <!-- DNI -->
+              <td class="px-4 py-3.5 text-slate-500 font-medium whitespace-nowrap border-t border-b border-slate-100">
+                <div class="flex items-center text-xs bg-[#F4F8FA] px-2.5 py-1.5 rounded-lg border border-slate-100 w-max font-bold">
+                  <svg class="w-3.5 h-3.5 mr-1.5 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                  {{ paciente.DNI || '—' }}
+                </div>
+              </td>
+
+              <!-- Fecha -->
+              <td class="px-4 py-3.5 text-slate-500 text-center font-bold text-xs whitespace-nowrap border-t border-b border-slate-100">
+                {{ paciente.FechaAtencion | date:'dd/MM/yyyy' }}
+              </td>
+
+              <!-- Estado -->
+              <td class="px-4 py-3.5 text-center whitespace-nowrap border-t border-b border-slate-100">
+                  <span class="px-3 py-1.5 inline-flex text-[10px] font-black rounded-lg uppercase tracking-wider shadow-sm"
+                        [ngClass]="{'bg-emerald-100 text-emerald-700': paciente.Estado !== 'Inactivo', 'bg-rose-100 text-rose-700': paciente.Estado === 'Inactivo'}">
                     {{ paciente.Estado || 'Activo' }}
                   </span>
               </td>
-              <td class="px-5 py-4 text-center whitespace-nowrap text-xs font-bold space-x-4">
-                <button (click)="irAEditar(paciente.Id!)" class="text-psico-light hover:text-psico-dark transition-colors">Editar</button>
-                <button (click)="verHistorial(paciente.Id!)" class="text-indigo-500 hover:text-indigo-800 transition-colors">Historial</button>
-                <button (click)="eliminarPaciente(paciente.Id!)" class="text-red-400 hover:text-red-600 transition-colors">Eliminar</button>
+
+              <!-- ✅ BOTONES TONAL (Material 3 Style) -->
+              <td class="px-4 py-3.5 text-center whitespace-nowrap text-sm font-bold border-t border-b border-r border-slate-100 rounded-r-2xl">
+                <div class="flex justify-center gap-2">
+
+                  <!-- Botón Editar -->
+                  <button (click)="irAEditar(paciente.Id!)" class="flex items-center gap-1.5 px-3 py-2 bg-sky-50 text-[#0077C8] hover:bg-[#0077C8] hover:text-white rounded-xl transition-all shadow-sm hover:shadow" title="Editar paciente">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                    <span class="text-xs font-black">Editar</span>
+                  </button>
+
+                  <!-- Botón Historial -->
+                  <button (click)="verHistorial(paciente.Id!)" class="flex items-center gap-1.5 px-3 py-2 bg-slate-100 text-slate-600 hover:bg-slate-600 hover:text-white rounded-xl transition-all shadow-sm hover:shadow" title="Ver historial clínico">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <span class="text-xs font-black">Historial</span>
+                  </button>
+
+                  <!-- Botón Eliminar -->
+                  <button (click)="eliminarPaciente(paciente.Id!)" class="flex items-center gap-1.5 px-3 py-2 bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white rounded-xl transition-all shadow-sm hover:shadow" title="Eliminar registro">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <span class="text-xs font-black">Eliminar</span>
+                  </button>
+
+                </div>
               </td>
             </tr>
             </tbody>
@@ -94,51 +175,34 @@
         </div>
       </div>
 
-      <!-- ✅ CONTROLES DE PAGINACIÓN Y LÍMITE (Ahora siempre visibles si hay datos) -->
-      <div *ngIf="!data.loading && data.totalItems > 0" class="flex flex-col lg:flex-row items-center justify-between gap-6 mt-4">
-
-        <!-- Control de Registros por Página -->
-        <div class="flex items-center gap-4">
-          <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">Mostrar:</span>
-          <!-- Asegúrate de tener una función en tu .ts que escuche este cambio, por ejemplo (change)="buscar()" -->
-          <select [(ngModel)]="limit" (change)="buscar()" class="neu-input px-4 py-2.5 text-sm font-bold text-psico-dark outline-none cursor-pointer">
-            <option [value]="5">5 registros</option>
-            <option [value]="10">10 registros</option>
-            <option [value]="25">25 registros</option>
-            <option [value]="50">50 registros</option>
-          </select>
+      <!-- Paginación Estilo Panel EDUCA -->
+      <div *ngIf="!data.loading && data.totalItems > 0" class="flex justify-between items-center bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-black text-slate-400 uppercase tracking-wide pl-2 hidden sm:block">
+          Mostrando <span class="text-[#0B4371]">{{ (page - 1) * limit + 1 }}</span> al <span class="text-[#0B4371]">{{ Math.min(page * limit, data.totalItems) }}</span> de <span class="text-[#0B4371]">{{ data.totalItems }}</span>
         </div>
 
-        <div class="text-sm font-bold text-gray-500 hidden sm:block">
-          Mostrando <span class="text-psico-dark">{{ (page - 1) * limit + 1 }}</span>
-          a <span class="text-psico-dark">{{ Math.min(page * limit, data.totalItems) }}</span>
-          de <span class="text-psico-dark">{{ data.totalItems }}</span>
-        </div>
-
-        <!-- Paginación Numérica -->
-        <nav class="flex items-center gap-2" aria-label="Pagination">
+        <nav class="flex items-center gap-1.5 bg-[#F4F8FA] p-1.5 rounded-xl border border-slate-100" aria-label="Pagination">
           <button (click)="cambiarPagina(page - 1)" [disabled]="page === 1"
-                  class="neu-button px-5 py-2.5 text-sm font-bold text-gray-500 hover:text-psico-dark disabled:opacity-50 disabled:cursor-not-allowed">
-            &larr; Ant
+                  class="px-3 py-1.5 text-xs font-bold text-slate-500 rounded-lg hover:bg-white hover:shadow-sm disabled:opacity-40 disabled:hover:bg-transparent transition-all">
+            Anterior
           </button>
 
-          <!-- Números (Solo se muestran si hay más de 1 página para no saturar) -->
-          <div class="hidden sm:flex gap-2 mx-2" *ngIf="data.totalPages > 1">
+          <div class="flex gap-1" *ngIf="data.totalPages > 1">
             <button *ngFor="let p of [].constructor(data.totalPages); let i = index"
                     (click)="cambiarPagina(i + 1)"
-                    [ngClass]="page === i + 1 ? 'neu-pressed text-psico-light' : 'neu-button text-gray-500 hover:text-psico-dark'"
-                    class="w-10 h-10 flex items-center justify-center rounded-xl text-sm font-bold transition-all">
+                    [ngClass]="page === i + 1 ? 'bg-[#0077C8] text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:shadow-sm'"
+                    class="w-8 h-8 flex items-center justify-center rounded-lg text-xs font-black transition-all">
               {{ i + 1 }}
             </button>
           </div>
 
           <button (click)="cambiarPagina(page + 1)" [disabled]="page === data.totalPages || data.totalPages === 0"
-                  class="neu-button px-5 py-2.5 text-sm font-bold text-gray-500 hover:text-psico-dark disabled:opacity-50 disabled:cursor-not-allowed">
-            Sig &rarr;
+                  class="px-3 py-1.5 text-xs font-bold text-slate-500 rounded-lg hover:bg-white hover:shadow-sm disabled:opacity-40 disabled:hover:bg-transparent transition-all">
+            Siguiente
           </button>
         </nav>
-
       </div>
+
     </ng-container>
   </div>
 </app-main-layout>

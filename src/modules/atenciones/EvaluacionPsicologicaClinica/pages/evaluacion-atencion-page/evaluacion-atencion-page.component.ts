@@ -11,6 +11,8 @@ import {MainLayoutComponent} from '../../../../../app/modules/shared/layouts/mai
 import {RegistrarAtencionDto} from '../../models/dto/registrar-atencion.dto';
 import {CerrarAtencionDto} from '../../models/dto/cerrar-atencion.dto';
 
+import Swal from 'sweetalert2';
+
 @Component({
   selector: 'app-evaluacion-atencion-page',
   standalone: true,
@@ -129,6 +131,51 @@ export class EvaluacionAtencionPageComponent implements OnInit {
       }
     });
   }
+
+  // 1. Nueva alerta para Guardar Progreso
+  confirmarGuardar() {
+    Swal.fire({
+      title: '¿Guardar progreso?',
+      text: 'Podrás continuar editando la evaluación más tarde.',
+      icon: 'info',
+      showCancelButton: true,
+      confirmButtonColor: '#0B4371', // Azul oscuro del diseño
+      cancelButtonColor: '#94a3b8',  // Gris slate
+      confirmButtonText: 'Sí, guardar',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'rounded-3xl' // Esto es lo que le da el borde redondeado al estilo de tus tarjetas
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Aquí llamas a tu función original
+        this.guardarProgreso();
+      }
+    });
+  }
+
+  // 2. Nueva alerta para Cerrar Atención
+  confirmarCerrar() {
+    Swal.fire({
+      title: '¿Cerrar Atención Clínica?',
+      text: 'Una vez cerrada, no podrás modificar esta evaluación. ¿Estás seguro?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#059669', // Esmeralda para acción de cerrar/finalizar
+      cancelButtonColor: '#94a3b8',
+      confirmButtonText: 'Sí, cerrar atención',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'rounded-3xl'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Aquí llamas a tu función original
+        this.cerrarAtencion();
+      }
+    });
+  }
+
 
   inicializarFormulario(): void {
     const a = this.atencion;

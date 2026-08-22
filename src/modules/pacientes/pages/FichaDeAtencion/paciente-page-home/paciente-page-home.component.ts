@@ -19,6 +19,9 @@ import {MainLayoutComponent} from '../../../../../app/modules/shared/layouts/mai
 })
 export class PacientePageHomeComponent implements OnInit {
   // ✅ BehaviorSubject para manejar la paginación y búsqueda
+
+  today: Date = new Date();
+
   private readonly paramsSubject = new BehaviorSubject<{
     page: number;
     limit: number;

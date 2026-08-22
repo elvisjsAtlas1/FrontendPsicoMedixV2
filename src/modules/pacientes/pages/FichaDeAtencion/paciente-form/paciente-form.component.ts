@@ -12,6 +12,8 @@ import {
   ParentescoFamiliar
 } from '../../../models/enums.model';
 
+import Swal from 'sweetalert2';
+
 // ✅ Definir constantes
 const DOCTOR_ID_DEFAULT = '2af83fb3-02f2-4523-b0bf-d8264146cc05';
 const RECEPCIONADO_POR_ID_DEFAULT = 'ca97dec1-1859-4943-9c5a-438408902c1c';
@@ -166,6 +168,58 @@ export class PacienteFormComponent implements OnInit, OnChanges {
 
     this.atencionForm.get('PesoKg')?.valueChanges.subscribe(() => this.calcularIMC());
     this.atencionForm.get('TallaMetros')?.valueChanges.subscribe(() => this.calcularIMC());
+  }
+
+  // ==========================================
+  // ✅ NUEVAS ALERTAS SWEETALERT2
+  // ==========================================
+
+  confirmarGuardar() {
+    // Si el formulario es inválido, evitamos abrir la alerta
+    if (this.atencionForm.invalid) {
+      this.atencionForm.markAllAsTouched();
+      return;
+    }
+
+    Swal.fire({
+      title: '¿Guardar ficha clínica?',
+      text: 'Se registrarán los datos del paciente en el sistema.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#0B4371', // Azul corporativo
+      cancelButtonColor: '#94a3b8',  // Gris
+      confirmButtonText: 'Sí, guardar',
+      cancelButtonText: 'Revisar datos',
+      customClass: {
+        popup: 'rounded-3xl'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Llamamos a tu función original de guardado
+        this.onSubmit();
+      }
+    });
+  }
+
+  confirmarCancelar() {
+    Swal.fire({
+      title: '¿Cancelar registro?',
+      text: 'Se perderán todos los datos ingresados que no hayan sido guardados.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#e11d48', // Rojo rose-600 para cancelar
+      cancelButtonColor: '#94a3b8',
+      confirmButtonText: 'Sí, cancelar y salir',
+      cancelButtonText: 'Continuar editando',
+      customClass: {
+        popup: 'rounded-3xl'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Llamamos a tu función original para cancelar
+        this.onCancel();
+      }
+    });
   }
 
   cargarDatosPaciente(): void {
